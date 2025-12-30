@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+          
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        .productcart{
+            background-color: rgb(235, 243, 241);
+            max-width: 800px;
+            margin: 5% auto 0 auto;
+            border: 2px solid white;
+            box-shadow: 10px 10px 10px 10px gray;
+            border-radius: 10px;
+            display: flex;
+        }
+        .productcart:hover{
+            transform: scale(1.1);
+            transition: 1s;
+        }
+     
+        h1{
+           font-size: 50px;
+           font-weight: 700;
+           font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+           text-align: center;
+           margin-top: 1%;
+        }
+        .two{
+            width :60%
+        }
+        .one{
+            width: 40%;
+        }
+        .one img{
+            max-width: 100%;
+        }
+        .two p{
+            font-size: large;
+            font-family: cursive;
+            margin-bottom: 4%;
+        }
+    </style>
+</head>
+<body>
+    <h1></h1>
+     <div class="productcart">
+        <div class="child one">
+            <img src="" alt="">
+        </div>
+        <div class="child two">
+            <p>⦿ Product Name:</p>
+            <p>⦿ Product description:</p>
+            <p>⦿ Product Category:</p>
+            <p>⦿ Product Ratings:</p>
+            <p>⦿ Product Stocks:</p>
+            <p>⦿ Product Reviews:</p>
+        </div>
+    </div>        
+</body>
+<script>
+    let params=new URLSearchParams(window.location.search);
+    let d=params.get("id");
+    console.log(d);
+    let heading=document.getElementsByTagName("h1")[0];
+    let cart=document.getElementsByClassName("productcart")[0];
+    async function displayProduct(){
+            let res=await fetch("https://dummyjson.com/product");
+            let data=await res.json();
+            data.products.forEach((e)=>{
+                if(e.id==d){
+            heading.innerHTML=`${e.title}`        
+            cart.innerHTML=` <div class="child one">
+            <img src="${e.images[0]}" alt="">
+        </div>
+        <div class="child two">
+            <p>⦿ Product Name:${e.title}</p>
+            <p>⦿ Product description:${e.description}</p>
+            <p>⦿ Product Category:${e.category}</p>
+            <p>⦿ Product Ratings:${e.rating}</p>
+            <p>⦿ Product Stocks:${e.stock}</p>
+            <p>⦿ Product Reviews:1.${e.reviews[0].comment} 2. ${e.reviews[1].comment} 3. ${e.reviews[2].comment}</p>
+        </div>`
+                }
+            }
+        )
+    }
+    displayProduct();
+</script>
+</html>
